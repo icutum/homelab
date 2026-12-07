@@ -1,0 +1,72 @@
+---
+clusterName: kubernetes
+clusterEndpoint: https://192.168.1.90:6443
+
+# renovate: datasource=github-releases depName=siderolabs/talos
+talosVersion: v1.14.7
+# renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
+kubernetesVersion: v1.37.3
+
+secretsPath: secrets.sops.yaml
+
+nodes:
+  - host: "prod-controlplane-01"
+    ip: "192.168.1.20"
+    role: control-plane
+    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    secureboot: true
+    data:
+      installDisk: "/dev/sda"
+      installDiskSerial: ""
+      macAddr: "bc:24:11:79:82:71"
+      mtu: 1500
+      encryptDisk: false
+      kernelModules: []
+  - host: "prod-controlplane-02"
+    ip: "192.168.1.21"
+    role: control-plane
+    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    secureboot: true
+    data:
+      installDisk: "/dev/sda"
+      installDiskSerial: ""
+      macAddr: "bc:24:11:36:32:84"
+      mtu: 1500
+      encryptDisk: false
+      kernelModules: []
+  - host: "prod-controlplane-03"
+    ip: "192.168.1.22"
+    role: control-plane
+    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    secureboot: true
+    data:
+      installDisk: "/dev/sda"
+      installDiskSerial: ""
+      macAddr: "bc:24:11:2a:46:3d"
+      mtu: 1500
+      encryptDisk: false
+      kernelModules: []
+  - host: "prod-worker-01"
+    ip: "192.168.1.30"
+    role: worker
+    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    secureboot: true
+    data:
+      installDisk: "/dev/sda"
+      installDiskSerial: ""
+      macAddr: "bc:24:11:27:29:11"
+      mtu: 1500
+      encryptDisk: false
+      kernelModules: []
+  - host: "prod-worker-02"
+    ip: "192.168.1.31"
+    role: worker
+    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    secureboot: true
+    data:
+      installDisk: "/dev/sda"
+      installDiskSerial: ""
+      macAddr: "bc:24:11:98:28:00"
+      mtu: 1500
+      encryptDisk: false
+      kernelModules: []
