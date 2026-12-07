@@ -124,8 +124,10 @@ done
 hide = true
 run = '''
 mise run //:log info "Applying secrets for apps" stage "$MISE_TASK_NAME"
+if [[ -e deploy-key.sops.yaml ]]; then
+    mise run //:log warn "Secret ignored, repository is not ssh://; delete the stale file" resource deploy-key
+fi
 for secret in \
-    deploy-key.sops.yaml \
     sops-age.sops.yaml \
     ../kubernetes/components/sops/cluster-secrets.sops.yaml
 do

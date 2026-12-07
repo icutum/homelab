@@ -27,8 +27,7 @@ spec:
         size: medium
       sync:
         kind: GitRepository
-        url: "ssh://git@github.com/icutum/homelab.git"
-        pullSecret: deploy-key
+        url: "https://github.com/icutum/homelab.git"
         ref: "refs/heads/main"
         path: kubernetes/apps
       commonMetadata:
