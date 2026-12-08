@@ -1,0 +1,17 @@
+---
+apiVersion: gateway.networking.k8s.io/v1alpha3
+kind: BackendTLSPolicy
+metadata:
+  name: proxmox
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: proxmox
+      sectionName: https
+  validation:
+    hostname: pve.local
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: proxmox-ca

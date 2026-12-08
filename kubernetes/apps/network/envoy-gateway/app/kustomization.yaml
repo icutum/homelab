@@ -6,4 +6,3 @@ resources:
   - ./envoy.yaml
   - ./helmrelease.yaml
   - ./podmonitor.yaml
-  - ./proxmox.yaml
