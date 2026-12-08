@@ -1,0 +1,9 @@
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: envoy-internal
+spec:
+  endpoints:
+    - dnsName: "internal.${SECRET_DOMAIN}"
+      recordType: A
+      targets: ["192.168.1.91"]
