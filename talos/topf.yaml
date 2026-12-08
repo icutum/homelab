@@ -13,7 +13,7 @@ nodes:
   - host: "prod-controlplane-01"
     ip: "192.168.1.20"
     role: control-plane
-    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    schematicId: "d30235af7822d8ab9218631278e8cf545cdccb30650607f2211e4f670489587f"
     secureboot: true
     data:
       installDisk: "/dev/sda"
@@ -25,7 +25,7 @@ nodes:
   - host: "prod-controlplane-02"
     ip: "192.168.1.21"
     role: control-plane
-    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    schematicId: "d30235af7822d8ab9218631278e8cf545cdccb30650607f2211e4f670489587f"
     secureboot: true
     data:
       installDisk: "/dev/sda"
@@ -37,7 +37,7 @@ nodes:
   - host: "prod-controlplane-03"
     ip: "192.168.1.22"
     role: control-plane
-    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    schematicId: "d30235af7822d8ab9218631278e8cf545cdccb30650607f2211e4f670489587f"
     secureboot: true
     data:
       installDisk: "/dev/sda"
@@ -49,7 +49,7 @@ nodes:
   - host: "prod-worker-01"
     ip: "192.168.1.30"
     role: worker
-    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    schematicId: "d30235af7822d8ab9218631278e8cf545cdccb30650607f2211e4f670489587f"
     secureboot: true
     data:
       installDisk: "/dev/sda"
@@ -61,7 +61,7 @@ nodes:
   - host: "prod-worker-02"
     ip: "192.168.1.31"
     role: worker
-    schematicId: "9ed5fecdacb36b5c5427b87d409f1065cfb2df69b0f71c58b868d9d466d8dab3"
+    schematicId: "d30235af7822d8ab9218631278e8cf545cdccb30650607f2211e4f670489587f"
     secureboot: true
     data:
       installDisk: "/dev/sda"
