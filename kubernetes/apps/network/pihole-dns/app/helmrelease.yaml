@@ -35,3 +35,40 @@ spec:
       enabled: true
     podAnnotations:
       secret.reloader.stakater.com/reload: *secret
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app pihole-dns-secondary
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/external-dns
+      ref:
+        tag: 1.24.0
+  interval: 1h
+  values:
+    fullnameOverride: *app
+    provider: pihole
+    env:
+      - name: EXTERNAL_DNS_PIHOLE_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: &secret pihole-dns-secret
+            key: secondary-password
+    extraArgs:
+      - --pihole-server=http://192.168.1.11
+      - --pihole-tls-skip-verify
+      - --crd-source-apiversion=externaldns.k8s.io/v1alpha1
+      - --crd-source-kind=DNSEndpoint
+      - --gateway-name=envoy-internal
+    triggerLoopOnEvent: true
+    policy: sync
+    sources: ["crd", "gateway-httproute"]
+    registry: noop
+    domainFilters: ["${SECRET_DOMAIN}"]
+    serviceMonitor:
+      enabled: true
+    podAnnotations:
+      secret.reloader.stakater.com/reload: *secret
