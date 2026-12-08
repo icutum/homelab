@@ -36,6 +36,12 @@ spec:
   hostnames:
     - proxmox.${SECRET_DOMAIN}
   rules:
-    - backendRefs:
+    - filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            set:
+              - name: X-Forwarded-Proto
+                value: https
+      backendRefs:
         - name: proxmox
           port: 8006
