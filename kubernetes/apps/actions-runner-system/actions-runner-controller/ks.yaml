@@ -5,6 +5,7 @@ metadata:
   name: actions-runner-controller
 spec:
   interval: 1h
+  patches: []
   path: ./kubernetes/apps/actions-runner-system/actions-runner-controller/app
   prune: true
   sourceRef:
@@ -21,6 +22,7 @@ spec:
   dependsOn:
     - name: actions-runner-controller
   interval: 1h
+  patches: []
   path: ./kubernetes/apps/actions-runner-system/actions-runner-controller/runners
   prune: true
   sourceRef:
