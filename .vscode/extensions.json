@@ -4,6 +4,7 @@
     "redhat.vscode-yaml",
     "signageos.signageos-vscode-sops",
     "tamasfe.even-better-toml",
-    "hverlin.mise-vscode"
+    "hverlin.mise-vscode",
+    "editorconfig.editorconfig"
   ]
 }
