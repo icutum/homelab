@@ -2,11 +2,11 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: longhorn
+  name: storage-system
 spec:
   interval: 1h
   patches: []
-  path: ./kubernetes/apps/longhorn/longhorn/app
+  path: ./kubernetes/apps/storage-system/longhorn/app
   postBuild:
     substituteFrom:
       - name: cluster-secrets
@@ -15,4 +15,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: longhorn
-  targetNamespace: longhorn
+  targetNamespace: storage-system
