@@ -1,0 +1,15 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app cloudnative-pg
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg
+      ref:
+        tag: 0.30.0
+  interval: 1h
+  values:
+    fullnameOverride: *app
