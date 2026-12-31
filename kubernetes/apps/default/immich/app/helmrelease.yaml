@@ -12,7 +12,6 @@ spec:
         tag: 0.14.0
   interval: 1h
   values:
-    fullnameOverride: *app
     valkey:
       enabled: true
     immich:
