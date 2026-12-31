@@ -12,5 +12,5 @@ spec:
     - immich.${SECRET_DOMAIN}
   rules:
     - backendRefs:
-        - name: immich
+        - name: immich-server
           port: 2283
