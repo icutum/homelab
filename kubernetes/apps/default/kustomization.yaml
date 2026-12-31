@@ -10,3 +10,4 @@ resources:
   - ./namespace.yaml
   - ./echo/ks.yaml
   - ./vaultwarden/ks.yaml
+  - ./immich/ks.yaml
