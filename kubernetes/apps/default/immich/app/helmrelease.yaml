@@ -30,7 +30,7 @@ spec:
         containers:
           main:
             image:
-              repository: immich-app/immich
+              repository: ghcr.io/immich-app/immich-server
               tag: "v4.0.1"
             env:
               DB_HOSTNAME:
